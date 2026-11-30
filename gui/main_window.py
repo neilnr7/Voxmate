@@ -410,6 +410,7 @@ class MainWindow(QMainWindow):
 
         # Stop startup thread if still running.
         if self.startup_thread.isRunning():
+            self.llm_manager.cancel_start()
             self.startup_thread.quit()
             self.startup_thread.wait()
 

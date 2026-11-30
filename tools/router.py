@@ -1,6 +1,7 @@
 import re
 
 from sentence_transformers import SentenceTransformer, util
+from services.app_paths import model_dir, setup_configured
 
 
 class SemanticToolRouter:
@@ -11,7 +12,10 @@ class SemanticToolRouter:
     ):
         self.registry = registry
 
-        self.model = SentenceTransformer(model_name)
+        self.model = SentenceTransformer(
+            str(model_dir("router")) if setup_configured() else model_name,
+            **({"local_files_only": True, "device": "cpu"} if setup_configured() else {})
+        )
 
         self.tool_names = list(registry.get_tools().keys())
 
@@ -77,6 +81,43 @@ class SemanticToolRouter:
         """Identify clear tool intents before using semantic ranking."""
 
         text = user_input.lower().strip()
+
+        # File-writing requests must not fall through to keyboard typing.
+        # A clipboard target remains a clipboard request; bare "type hello"
+        # still uses desktop input. Detect location/file context before that rule.
+        file_context = re.search(
+            r"\bfiles?\b|\bfolders?\b|\bdirector(?:y|ies)\b|"
+            r"\b(?:desktop|documents|downloads|pictures|videos|music)\b|"
+            r"[a-z]:[\\/]|\\\\[^\\\s]+\\|"
+            r"[\w-]+\.(?:txt|md|csv|json|log|py|pdf|docx?|xlsx?|pptx?|png|jpe?g|zip)\b",
+            text,
+        )
+        if "clipboard" in text and re.search(r"\b(copy|put|write)\b.*\bto\s+(?:the\s+)?clipboard\b", text):
+            return "write_clipboard"
+        explicit_web = re.search(r"\b(search\s+(?:the\s+)?(?:web|internet)|look\s+up)\b", text)
+        if "clipboard" not in text and not explicit_web and file_context:
+            if re.search(r"\b(create|make|new)\b.*\b(folder|directory)\b", text):
+                return "create_folder"
+            if re.search(r"\b(rename)\b", text):
+                return "rename_file"
+            if re.search(r"\b(move|relocate)\b", text):
+                return "move_file"
+            if re.search(r"\b(copy|duplicate)\b", text):
+                return "copy_file"
+            if re.search(r"\b(delete|remove|recycle)\b", text):
+                return "delete_file"
+            if re.search(r"\b(find|locate|search)\b", text):
+                return "find_file"
+            if re.search(r"\b(metadata|properties|details|information|size)\b", text):
+                return "get_file_info"
+            if re.search(r"\b(list|show)\b.*\b(files|folders|contents)\b", text):
+                return "list_files"
+            if re.search(r"\b(read|summarize)\b", text):
+                return "read_file"
+            if re.search(r"\b(write|save|append|overwrite|replace)\b", text):
+                return "write_file"
+            if re.search(r"\b(create|make)\b", text):
+                return "create_file"
 
         # Application switching
         if re.search(

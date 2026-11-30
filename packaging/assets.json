@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "runtime": {
+    "version": "b12473",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12473/llama-b12473-bin-win-cpu-x64.zip",
+    "sha256": "b378efb0d42b46c8e6b5de6413a15204552e705d4f283245518326e04a4489c7",
+    "size": 25272573
+  },
+  "models": {
+    "llm": {
+      "repo": "Qwen/Qwen3-1.7B-GGUF",
+      "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 11544,
+          "sha256": null,
+          "git_sha1": "6f9739bb281a3d2ade8fb5f6dd6dde597a739c80"
+        },
+        {
+          "path": "Qwen3-1.7B-Q8_0.gguf",
+          "size": 1834426016,
+          "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+          "git_sha1": null
+        },
+        {
+          "path": "README.md",
+          "size": 6235,
+          "sha256": null,
+          "git_sha1": "55a50a3abe8b7ec305aad89d2c62e5d9dd7a96ae"
+        }
+      ]
+    },
+    "whisper": {
+      "repo": "Systran/faster-whisper-base",
+      "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+      "license": "mit",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 1991,
+          "sha256": null,
+          "git_sha1": "cddfec65ffb3e3df45d2234f09f3d261bf9a9c0a"
+        },
+        {
+          "path": "config.json",
+          "size": 2309,
+          "sha256": null,
+          "git_sha1": "867cf1a0fece1394e01d55e287ba2f09a577c046"
+        },
+        {
+          "path": "model.bin",
+          "size": 145217532,
+          "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+          "git_sha1": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 2203239,
+          "sha256": null,
+          "git_sha1": "7818adb6de9fa3064d3ff81226fdd675be1f6344"
+        },
+        {
+          "path": "vocabulary.txt",
+          "size": 459861,
+          "sha256": null,
+          "git_sha1": "c9074644d9d1205686f16d411564729461324b75"
+        }
+      ]
+    },
+    "router": {
+      "repo": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "size": 190,
+          "sha256": null,
+          "git_sha1": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+        },
+        {
+          "path": "README.md",
+          "size": 10502,
+          "sha256": null,
+          "git_sha1": "44af2e3b0fa3a0b6239e48422972bf755f28fde0"
+        },
+        {
+          "path": "config.json",
+          "size": 612,
+          "sha256": null,
+          "git_sha1": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+        },
+        {
+          "path": "config_sentence_transformers.json",
+          "size": 116,
+          "sha256": null,
+          "git_sha1": "fd1b291129c607e5d49799f87cb219b27f98acdf"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 90868376,
+          "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+          "git_sha1": null
+        },
+        {
+          "path": "modules.json",
+          "size": 349,
+          "sha256": null,
+          "git_sha1": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "size": 53,
+          "sha256": null,
+          "git_sha1": "59d594003bf59880a884c574bf88ef7555bb0202"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 112,
+          "sha256": null,
+          "git_sha1": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 466247,
+          "sha256": null,
+          "git_sha1": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 350,
+          "sha256": null,
+          "git_sha1": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+        },
+        {
+          "path": "vocab.txt",
+          "size": 231508,
+          "sha256": null,
+          "git_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+        }
+      ]
+    }
+  }
+}

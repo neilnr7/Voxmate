@@ -5,17 +5,20 @@ import torch
 
 from faster_whisper import WhisperModel
 from silero_vad import load_silero_vad
+from services.app_paths import model_dir, setup_configured
 
 
 class WhisperSTT:
     def __init__(self, model_size="base"):
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        configured = setup_configured()
+        device = "cpu" if configured else ("cuda" if torch.cuda.is_available() else "cpu")
         compute_type = "float16" if device == "cuda" else "int8"
 
         self.model = WhisperModel(
-            model_size,
+            str(model_dir("whisper")) if configured else model_size,
             device=device,
-            compute_type=compute_type
+            compute_type=compute_type,
+            local_files_only=configured,
         )
 
         self.vad_model = load_silero_vad()

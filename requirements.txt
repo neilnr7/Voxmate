@@ -13,3 +13,4 @@ pyttsx3
 av<19
 PySide6
 sentence-transformers
+Send2Trash==1.8.3

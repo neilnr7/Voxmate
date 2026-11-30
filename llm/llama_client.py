@@ -1,10 +1,11 @@
 
 import requests
+import os
 
 
 class LlamaClient:
     def __init__(self, base_url="http://127.0.0.1:8082"):
-        self.base_url = base_url.rstrip("/")
+        self.base_url = os.environ.get("VOXMATE_LLM_URL", base_url).rstrip("/")
 
         # Store token usage from the latest LLM request.
         self.last_usage = {
@@ -25,7 +26,8 @@ class LlamaClient:
         response = requests.post(
             f"{self.base_url}/v1/chat/completions",
             json=payload,
-            timeout=120
+            timeout=120,
+            proxies={"http": "", "https": ""},
         )
 
         if not response.ok:

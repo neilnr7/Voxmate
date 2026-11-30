@@ -1,3 +1,11 @@
 __pycache__/
 *.py[cod]
 llama-server.log
+.venv/
+.build-venv/
+build/
+dist/
+release/
+data/
+portable.flag
+packaging/setup-preview.png

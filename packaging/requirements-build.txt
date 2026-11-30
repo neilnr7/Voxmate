@@ -1,0 +1,26 @@
+# Windows x64, CPython 3.10. CPU wheels avoid target CUDA requirements.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchaudio==2.5.1+cpu
+numpy==1.26.4
+# QtCore/QtGui/QtWidgets are all supplied by Essentials.
+PySide6-Essentials==6.8.3
+requests==2.32.5
+psutil==7.0.0
+pyperclip==1.9.0
+PyAutoGUI==0.9.54
+pywin32==310
+pycaw==20260927
+WMI==1.5.1
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+sounddevice==0.5.1
+silero-vad==6.2.0
+pyttsx3==2.99
+av==16.0.1
+sentence-transformers==3.4.1
+transformers==4.49.0
+huggingface-hub==0.29.3
+pyinstaller==6.17.0
+pyinstaller-hooks-contrib==2025.11
+Send2Trash==1.8.3
